@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiji Campus Bus & Weather Dashboard</title>
+
+<style>
+    /* Page styling */
+    body {
+        font-family: Arial, sans-serif;
+        background: #e8f5ff;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        text-align: center;
+        color: #0066cc;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #0066cc;
+        color: white;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background: #004d99;
+    }
+
+    .box {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 8px;
+        background: #f2f9ff;
+        border: 1px solid #99ccff;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Fiji Campus Bus & Weather Dashboard</h1>
+
+    <!-- Input field for bus budget -->
+    <label for="budget">Enter Bus Fare Budget (FJD):</label>
+    <input type="number" id="budget" placeholder="Example: 15">
+
+    <!-- Button to calculate rides -->
+    <button onclick="calculateRides()">Calculate Bus Rides</button>
+
+    <!-- Area to display calculation result -->
+    <div class="box" id="result">
+        Enter your budget and click the button.
+    </div>
+
+    <!-- Weather display -->
+    <div class="box">
+        <h3>Today's Weather - Suva</h3>
+        <p id="weather">
+            🌤 Partly cloudy, 28°C<br>
+            Light southeast winds.<br>
+            Chance of afternoon showers.
+        </p>
+    </div>
+</div>
+
+<script>
+    /*
+        This function calculates how many bus rides
+        a student can afford.
+
+        Each bus ride costs FJD 1.50.
+    */
+  /*
+    This function calculates how many bus rides
+    a student can afford.
+
+    It also checks if the input is empty or
+    a negative number.
+*/
+function calculateRides() {
+
+    // Get the user's input
+    let budget = document.getElementById("budget").value;
+
+    // Check if the input is empty, not a number, or negative
+    if (budget === "" || isNaN(budget) || Number(budget) < 0) {
+        document.getElementById("result").innerHTML =
+            "<span style='color:red; font-weight:bold;'>Please enter a valid positive dollar amount.</span>";
+        return;
+    }
+
+    // Convert the input to a number
+    budget = parseFloat(budget);
+
+    // Calculate the number of bus rides
+    let rides = Math.floor(budget / 1.50);
+
+    // Display the result
+    document.getElementById("result").innerHTML =
+        "With <strong>FJD " + budget.toFixed(2) +
+        "</strong>, you can afford <strong>" +
+        rides + "</strong> bus ride(s).";
+}
+
+    /*
+        Weather is displayed as static information.
+        To show live weather, connect to a weather API
+        such as OpenWeatherMap.
+    */
+</script>
+
+</body>
+</html>
